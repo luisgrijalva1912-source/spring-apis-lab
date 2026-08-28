@@ -7,6 +7,9 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -74,5 +77,31 @@ public Estudiante obtenerEstudiantePorId(@PathVariable int id) {
 
     return null;
 }
+@PostMapping
+public Estudiante agregarEstudiante(@RequestBody Estudiante estudiante) {
 
+    estudiantes.add(estudiante);
+
+    return estudiante;
 }
+@PutMapping("/{id}")
+public Estudiante actualizarEstudiante(
+        @PathVariable int id,
+        @RequestBody Estudiante estudianteActualizado) {
+
+    for (Estudiante estudiante : estudiantes) {
+
+        if (estudiante.getId() == id) {
+            estudiante.setNombre(estudianteActualizado.getNombre());
+            estudiante.setApellido(estudianteActualizado.getApellido());
+            estudiante.setCarrera(estudianteActualizado.getCarrera());
+            estudiante.setEdad(estudianteActualizado.getEdad());
+
+            return estudiante;
+        }
+    }
+
+    return null;
+}
+}
+//Iniciar la pagina: .\mvnw.cmd spring-boot:run
