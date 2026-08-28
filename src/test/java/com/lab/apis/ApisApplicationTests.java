@@ -1,10 +1,10 @@
-package com.Luis.productos;
+package com.lab.apis;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class ProductosApplicationTests {
+class ApisApplicationTests {
 
 	@Test
 	void contextLoads() {
