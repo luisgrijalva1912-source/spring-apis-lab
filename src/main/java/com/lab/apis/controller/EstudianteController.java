@@ -1,0 +1,78 @@
+package com.lab.apis.controller;
+
+import com.lab.apis.model.Estudiante;
+
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/estudiantes")
+public class EstudianteController {
+
+    private List<Estudiante> estudiantes = new ArrayList<>();
+public EstudianteController() {
+
+    estudiantes.add(new Estudiante(
+        1,
+        "Carlos",
+        "Lopez",
+        "Ingenieria en Sistemas",
+        21
+    ));
+
+    estudiantes.add(new Estudiante(
+        2,
+        "Maria",
+        "Gonzalez",
+        "Arquitectura",
+        20
+    ));
+
+    estudiantes.add(new Estudiante(
+        3,
+        "Jose",
+        "Ramirez",
+        "Administracion",
+        23
+    ));
+
+    estudiantes.add(new Estudiante(
+        4,
+        "Ana",
+        "Martinez",
+        "Ingenieria Industrial",
+        22
+    ));
+
+    estudiantes.add(new Estudiante(
+        5,
+        "Luis",
+        "Perez",
+        "Derecho",
+        19
+    ));
+}
+@GetMapping
+public List<Estudiante> obtenerEstudiantes() {
+    return estudiantes;
+}
+@GetMapping("/{id}")
+public Estudiante obtenerEstudiantePorId(@PathVariable int id) {
+
+    for (Estudiante estudiante : estudiantes) {
+
+        if (estudiante.getId() == id) {
+            return estudiante;
+        }
+    }
+
+    return null;
+}
+
+}
