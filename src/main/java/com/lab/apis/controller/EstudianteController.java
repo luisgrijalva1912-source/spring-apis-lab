@@ -4,15 +4,17 @@ import com.lab.apis.model.Estudiante;
 
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.DeleteMapping;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/estudiantes")
@@ -97,6 +99,52 @@ public Estudiante actualizarEstudiante(
             estudiante.setCarrera(estudianteActualizado.getCarrera());
             estudiante.setEdad(estudianteActualizado.getEdad());
 
+            return estudiante;
+        }
+    }
+
+    return null;
+}
+@PatchMapping("/{id}")
+public Estudiante actualizarEstudianteParcial(
+        @PathVariable int id,
+        @RequestBody Map<String, Object> cambios) {
+
+    for (Estudiante estudiante : estudiantes) {
+
+        if (estudiante.getId() == id) {
+
+            if (cambios.containsKey("nombre")) {
+                estudiante.setNombre((String) cambios.get("nombre"));
+            }
+
+            if (cambios.containsKey("apellido")) {
+                estudiante.setApellido((String) cambios.get("apellido"));
+            }
+
+            if (cambios.containsKey("carrera")) {
+                estudiante.setCarrera((String) cambios.get("carrera"));
+            }
+
+            if (cambios.containsKey("edad")) {
+                estudiante.setEdad(
+                    ((Number) cambios.get("edad")).intValue()
+                );
+            }
+
+            return estudiante;
+        }
+    }
+
+    return null;
+}
+@DeleteMapping("/{id}")
+public Estudiante eliminarEstudiante(@PathVariable int id) {
+
+    for (Estudiante estudiante : estudiantes) {
+
+        if (estudiante.getId() == id) {
+            estudiantes.remove(estudiante);
             return estudiante;
         }
     }
